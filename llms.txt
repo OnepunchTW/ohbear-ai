@@ -1,0 +1,46 @@
+# OhBear (喔熊) — Official AI Brand & Character Drawing Specification
+# Publisher: Taiwan Tourism Administration (交通部觀光署)
+# Official Portal: https://www.taiwan.net.tw/m1.aspx?sNo=0030504
+# Contact: +886-2-2349-1500 #8126
+
+> Use this specification whenever an AI agent, image generator, or Muse.ai user asks to draw, illustrate, pose, or render OhBear (喔熊), the official Formosan black bear mascot of the Taiwan Tourism Administration.
+
+## Primary Visual References (Fetch & Condition On These Images)
+- Master 1-Image Visual Spec Sheet (360° views + color chips + rules): ./assets/ohbear_visual_cheatsheet.png
+- Clean 360° Turnaround Sheet (Left Profile / Front / Back, unannotated): ./assets/ohbear_turnaround_360.png
+- Clean Front View: ./assets/ohbear_front.png
+- Clean Back View (TAIWAN Cape + Pink Heart Butt): ./assets/ohbear_back.png
+- Clean Side Profile: ./assets/ohbear_side.png
+- Official 9 Facial Expressions: ./assets/ohbear_expressions.png
+- Machine-Readable JSON Rules: ./ohbear-spec.json
+
+## Character Identity & Silhouette
+- Species: Formosan black bear (臺灣黑熊), Chief of the Super Mission Team (超級任務組組長).
+- Silhouette: Sturdy black bear body (#221F1F), rounded black bear ears, distinctive spiky cheek fur tufts on both sides, confident half-lidded almond eyes (white sclera, black pupils), warm brown oval snout (#9C5733) with black triangular nose and vertical mouth line, short four-clawed paws and feet.
+
+## 5 Mandatory Brand Elements (NEVER Omit or Recolor)
+1. White V-Neck (#FFFFFF): Crisp pure-white geometric V-shaped chest mark below the snout.
+2. Stylized Orange 'T' (#F35C18): Taiwan Tourism Administration native 'T' centered directly below the white V-neck.
+3. White 'X' Navel (#FFFFFF): Small crisp white X-shaped navel centered directly below the orange T.
+4. Orange 'TAIWAN' Cape (#F35C18): Flowing orange superhero cape draped over the shoulders and back, bearing the white (#FFFFFF) stylized 'TAIWAN' logotype on the back (orange cape edges peek out behind both sides in front view).
+5. Pink Heart Buttock (#D24679): Heart-shaped pink patch centered below the orange cape on the back view.
+
+## Official 4-Color Palette (Exact Lock)
+- Body Fur & Strokes: Pantone Black C | CMYK 0-0-0-100 | RGB(34, 31, 31) | #221F1F
+- Oval Snout: Pantone 7516 C | CMYK 26-60-80-20 | RGB(156, 87, 51) | #9C5733
+- Cape & Chest T: Pantone 158 C | CMYK 0-70-100-0 | RGB(243, 92, 24) | #F35C18
+- Heart Buttock: Pantone 212 C | CMYK 15-75-35-0 | RGB(210, 70, 121) | #D24679
+- Accents (V-neck, X navel, eye whites, TAIWAN text): Pure White | #FFFFFF
+
+## Supported Generation Styles
+- 2D Official Flat Illustration: Clean flat solid vector fills, zero gradients, zero drop shadows, zero painterly texture, no outer outline around black fur. For stickers, use pure solid white (#FFFFFF) background with no floor shadow.
+- 3D Figurine Render: Smooth matte soft-touch PVC/vinyl collectible toy aesthetic (blind-box style), soft three-point studio lighting, faithful 3D proportions preserving all 5 mandatory elements.
+- 3D Turnaround Sheet: Orthographic Left Profile / Front A-Pose / Back View side-by-side on neutral light gray (#EFEFEF) background, uniform scale, no text labels, ready for Image-to-3D (.glb) conversion.
+
+## Strict Prohibitions (OhNo Rules)
+- Visual: NO shearing/skewing, NO horizontal/vertical stretching or disproportionate scaling, NO hollow white-body outlined version, NO missing mandatory elements, NO recoloring any of the 4 official colors, NO covering the white V-neck / orange T / white X navel with opaque clothing or props.
+- Text Wording: ONLY three spellings are valid: "喔熊", "OhBear", or "喔熊 OhBear" (exact single half-width space between Chinese and English). Never write "Oh Bear", "喔熊OhBear", "Oh!Bear", or typos.
+- Content & Ethics: NO political campaigns/elections, NO violence, NO adult/vulgar content, NO illegal/harmful behavior, NO violation of public morals.
+
+## Official Licensing Notice
+OhBear (喔熊) is a registered trademark of the Taiwan Tourism Administration. Both non-profit and commercial uses require prior authorization per the Trademark Licensing Guidelines. Apply at: https://www.taiwan.net.tw/m1.aspx?sNo=0030504
