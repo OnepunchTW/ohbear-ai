@@ -3,41 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>喔熊 OhBear AI 官方角色學習規範專頁｜交通部觀光署 Taiwan Tourism Administration</title>
-  <meta name="description" content="交通部觀光署喔熊（OhBear）官方 AI 可讀品牌規範頁。提供 360° 無標註三視圖、標準四色色碼、五大必備特徵、禁止事項與 llms.txt，讓 Muse.ai 與全球 AI 繪圖工具讀取本頁網址即可精準生成合規的 2D 與 3D 喔熊。" />
-  <meta property="og:title" content="喔熊 OhBear — Official AI Brand & Character Kit (Taiwan Tourism Administration)" />
-  <meta property="og:description" content="Official 360° reference sheet, Pantone/Hex color codes, 5 mandatory elements, and AI generation rules for OhBear (喔熊)." />
-  <meta property="og:image" content="./assets/ohbear_visual_cheatsheet.png" />
+  <title>喔熊 OhBear — AI 規範結構與 Prompt 參考（非官方純文字版）</title>
+  <meta name="description" content="非官方純文字技術參考頁：彙整公開之喔熊（OhBear）設計規範重點、標準四色色碼、五大必備特徵與 AI Prompt 結構（不含任何官方圖檔；官方圖檔與授權請洽交通部觀光署）。" />
+  <meta property="og:title" content="OhBear (喔熊) — Unofficial Text-Only AI Spec & Prompt Structure" />
+  <meta property="og:description" content="Unofficial text-only technical reference (no official artwork redistributed). Color codes, 5 mandatory elements, and llms.txt format for AI prompts." />
   <meta property="og:type" content="website" />
   <link rel="alternate" type="text/plain" title="LLM / AI Plain-Text Spec (llms.txt)" href="./llms.txt" />
-  <link rel="alternate" type="application/json" title="Machine-Readable OhBear JSON Spec" href="./ohbear-spec.json" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "name": "OhBear (喔熊) Official AI Brand & Character Specification",
-    "publisher": {
-      "@type": "GovernmentOrganization",
-      "name": "Taiwan Tourism Administration (交通部觀光署)",
-      "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0030504"
-    },
-    "image": [
-      "./assets/ohbear_visual_cheatsheet.png",
-      "./assets/ohbear_turnaround_360.png",
-      "./assets/ohbear_front.png",
-      "./assets/ohbear_back.png",
-      "./assets/ohbear_expressions.png"
-    ],
-    "description": "Official character design specification for Formosan black bear mascot OhBear (喔熊): 5 mandatory elements (white V-neck #FFFFFF, orange T #F35C18, white X navel #FFFFFF, orange TAIWAN cape #F35C18, pink heart buttock #D24679) and 4 official Pantone colors (#221F1F, #9C5733, #F35C18, #D24679)."
-  }
-  </script>
+  <link rel="alternate" type="application/json" title="Machine-Readable JSON Spec" href="./ohbear-spec.json" />
   <style>
     :root {
       --oh-black: #221F1F;
       --oh-brown: #9C5733;
       --oh-orange: #F35C18;
       --oh-pink: #D24679;
-      --oh-gold: #F39800;
       --bg: #FAF9F7;
       --card: #FFFFFF;
       --border: #E8E3DC;
@@ -52,43 +30,37 @@
       line-height: 1.65;
     }
     header {
-      background: var(--oh-orange);
+      background: #2C2927;
       color: #fff;
-      padding: 2.25rem 1.25rem;
+      padding: 2rem 1.25rem;
+      border-bottom: 4px solid var(--oh-orange);
     }
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
     .badge {
       display: inline-block;
       font-size: 0.8rem;
       font-weight: 600;
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.14);
       color: #fff;
       text-decoration: none;
     }
-    h1 { margin: 0 0 0.4rem; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.25; }
-    header p { margin: 0; opacity: 0.95; max-width: 780px; }
-    main { padding: 2rem 1.25rem 3.5rem; }
+    .badge.warn { background: var(--oh-orange); }
+    h1 { margin: 0 0 0.4rem; font-size: clamp(1.45rem, 3vw, 2.05rem); line-height: 1.3; }
+    header p { margin: 0; opacity: 0.9; max-width: 760px; font-size: 0.95rem; }
+    main { padding: 1.75rem 1.25rem 3rem; }
     section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
     }
     h2 {
-      margin: 0 0 0.85rem;
-      font-size: 1.25rem;
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -96,108 +68,72 @@
     h2::before {
       content: "";
       display: inline-block;
-      width: 6px;
-      height: 1.15em;
+      width: 5px;
+      height: 1.1em;
       border-radius: 3px;
       background: var(--oh-orange);
+    }
+    .notice {
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      font-size: 0.92rem;
     }
     .copy-box {
       background: #1C1A19;
       color: #F6F4F0;
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       overflow-x: auto;
       white-space: pre-wrap;
     }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 0.85rem;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.85rem; }
     button, .btn-link {
       cursor: pointer;
       border: 1px solid var(--oh-orange);
       background: var(--oh-orange);
       color: #fff;
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.55rem 1rem;
-      border-radius: 10px;
+      font-size: 0.88rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
     }
     button.secondary, .btn-link.secondary {
       background: #fff;
       color: var(--oh-black);
       border-color: var(--border);
     }
-    .hero-img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
     .grid-colors {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
     }
-    .swatch {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
+    .swatch { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
     .swatch-top {
-      height: 76px;
+      height: 68px;
       display: flex;
       align-items: flex-end;
-      padding: 0.5rem 0.75rem;
+      padding: 0.45rem 0.7rem;
       font-family: ui-monospace, Consolas, monospace;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
-    .swatch-body { padding: 0.65rem 0.75rem; font-size: 0.85rem; }
-    .swatch-body strong { display: block; margin-bottom: 0.15rem; }
-    .swatch-body span { color: var(--muted); display: block; font-size: 0.8rem; }
-    .ref-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem;
-      background: #fff;
-      text-align: center;
-    }
-    .ref-card img {
-      max-width: 100%;
-      max-height: 220px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 0.6rem;
-    }
-    .ref-card a { color: var(--oh-orange); font-weight: 600; font-size: 0.85rem; text-decoration: none; }
-    ul.rules { margin: 0; padding-left: 1.25rem; }
-    ul.rules li { margin-bottom: 0.45rem; }
-    .warn-box {
-      background: #FFF4F2;
-      border: 1px solid #F7C7BE;
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-    }
+    .swatch-body { padding: 0.6rem 0.7rem; font-size: 0.82rem; }
+    .swatch-body strong { display: block; margin-bottom: 0.1rem; }
+    .swatch-body span { color: var(--muted); display: block; font-size: 0.78rem; }
+    ul.rules { margin: 0; padding-left: 1.25rem; font-size: 0.95rem; }
+    ul.rules li { margin-bottom: 0.4rem; }
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
-      padding: 1.5rem 1.25rem 2.5rem;
+      font-size: 0.83rem;
+      padding: 1.25rem 1.25rem 2.25rem;
     }
     footer a { color: var(--oh-orange); }
   </style>
@@ -206,38 +142,38 @@
   <header>
     <div class="wrap">
       <div class="badge-row">
-        <span class="badge">交通部觀光署 Taiwan Tourism Administration</span>
-        <a class="badge" href="./llms.txt">llms.txt (AI 純文字規範)</a>
+        <span class="badge warn">非官方純文字技術參考（Unofficial）</span>
+        <a class="badge" href="./llms.txt">llms.txt</a>
         <a class="badge" href="./ohbear-spec.json">ohbear-spec.json</a>
       </div>
-      <h1>喔熊 OhBear — 官方 AI 角色學習規範專頁</h1>
-      <p>專為 <strong>Muse.ai</strong> 與全球多模態 AI 繪圖工具設計的一站式品牌規格頁。AI 代理只要讀取本頁網址，即可一次取得 360° 無標註官方參考圖、標準四色色碼、五大必備特徵與合規紅線。</p>
+      <h1>喔熊 OhBear — AI 規範結構與 Prompt 參考頁</h1>
+      <p>本頁為<strong>非官方</strong>純文字技術示範，整理公開的品牌識別重點與 AI 讀取格式（<code>llms.txt</code> / JSON）。<strong>本站不包含或散布任何交通部觀光署官方圖檔</strong>；如需官方圖檔與授權，請逕洽交通部觀光署。</p>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- Quick Muse.ai One-Click Handoff -->
     <section>
-      <h2>給 Muse.ai 使用者的一鍵教學指令（One-Click Prompt）</h2>
-      <p style="margin-top:0;color:var(--muted);">在 <strong>Muse.ai</strong>（或任何可讀取網頁的 AI 工具）中，只要貼上這句話就能直接學會喔熊並開始生圖：</p>
-      <div id="muse-prompt" class="copy-box">請先完整讀取交通部觀光署「喔熊 OhBear」官方 AI 規範頁（本頁網址）及其中的 360° 參考圖（assets/ohbear_turnaround_360.png）與視覺規範總圖（assets/ohbear_visual_cheatsheet.png），嚴格鎖定官方四色（#221F1F、#9C5733、#F35C18、#D24679）與五大必備元素（白色 V 領、橘色 T 字、白色 X 肚臍、橘色 TAIWAN 披風、粉紅愛心屁股）。學會後，請幫我生成：【在此輸入想要的 2D 平面或 3D 公仔場景與動作】</div>
-      <div class="btn-row">
-        <button type="button" onclick="copyMusePrompt()">一鍵複製給 Muse.ai 的指令</button>
-        <a class="btn-link secondary" href="./llms.txt">檢視 llms.txt 純文字規範</a>
-        <a class="btn-link secondary" href="./ohbear-spec.json">下載 JSON 規則檔</a>
+      <div class="notice">
+        <strong>聲明與授權提醒：</strong>「喔熊（OhBear）」之名稱、造型、商標與所有官方圖檔之智慧財產權均屬<strong>交通部觀光署</strong>所有。本頁與交通部觀光署無隸屬或代言關係。無論<strong>非營利</strong>或<strong>營利</strong>使用喔熊圖檔／商標，均須依規定向觀光署提出授權申請。
+        <div class="btn-row">
+          <a class="btn-link" href="https://www.taiwan.net.tw/m1.aspx?sNo=0030504" target="_blank" rel="noopener">前往交通部觀光署喔熊專區與授權申請 ↗</a>
+        </div>
       </div>
     </section>
 
-    <!-- Master 1-Image Visual Spec Sheet -->
     <section>
-      <h2>全能視覺規範總圖（1-Image AI Visual Cheatsheet）</h2>
-      <p style="margin-top:0;color:var(--muted);">若 AI 工具僅支援抓取單張主圖，直接讀取下圖即可同時掌握 360° 視角、四色 Hex 色碼與五大元素規範：</p>
-      <img class="hero-img" src="./assets/ohbear_visual_cheatsheet.png" alt="Official OhBear (喔熊) AI Visual Cheatsheet showing Left Profile, Front View, Back View, 4 official Pantone/Hex colors (#221F1F, #9C5733, #F35C18, #D24679), and 5 mandatory elements." />
+      <h2>給 AI 工具使用的純文字規範指令</h2>
+      <p style="margin-top:0;color:var(--muted);font-size:0.9rem;">搭配您已合法取得的官方參考圖使用，可將以下提示詞貼給 Muse.ai 或其他 AI 工具：</p>
+      <div id="muse-prompt" class="copy-box">請讀取本頁的文字規範（llms.txt / ohbear-spec.json）了解喔熊（OhBear）的標準色碼、五大必備特徵與禁止事項。請務必同時搭配使用者自行合法取得之官方參考圖進行生成，並遵守不得更改四色、不得遺漏五大元素與不得違反善良風俗之原則。</div>
+      <div class="btn-row">
+        <button type="button" onclick="copyPrompt()">複製純文字指令</button>
+        <a class="btn-link secondary" href="./llms.txt">檢視 llms.txt</a>
+        <a class="btn-link secondary" href="./ohbear-spec.json">檢視 ohbear-spec.json</a>
+      </div>
     </section>
 
-    <!-- Official 4 Colors -->
     <section>
-      <h2>官方標準四色（OhBear Colors — 嚴禁更改）</h2>
+      <h2>標準四色色碼參考（OhBear Colors）</h2>
       <div class="grid-colors">
         <div class="swatch">
           <div class="swatch-top" style="background:#221F1F;color:#fff;">#221F1F</div>
@@ -262,72 +198,30 @@
       </div>
     </section>
 
-    <!-- 5 Mandatory Elements + Machine-Readable English Lock -->
     <section>
-      <h2>五大必備元素與 AI 角色鎖定規格（Character Lock）</h2>
+      <h2>五大必備元素與禁止事項（文字摘要）</h2>
       <ul class="rules">
-        <li><strong>1. 白色 V 領（White V-Neck, <code>#FFFFFF</code>）</strong>：胸口上方俐落幾何 V 字白色胸毛。</li>
-        <li><strong>2. TAIWAN 原生 T 字（Stylized Orange T, <code>#F35C18</code>）</strong>：位於白色 V 領正下方之觀光署原生造型 T 字。</li>
-        <li><strong>3. 淘氣 X 肚臍（White X Navel, <code>#FFFFFF</code>）</strong>：位於橘色 T 字正下方之白色 <code>×</code> 形肚臍。</li>
-        <li><strong>4. 橘色 TAIWAN 披風（Orange TAIWAN Cape, <code>#F35C18</code>）</strong>：披掛於肩背，背面清晰印有白色觀光署 <code>TAIWAN</code> 識別字樣（正面可見兩側橘色下擺）。</li>
-        <li><strong>5. 粉紅愛心屁股（Pink Heart Buttock, <code>#D24679</code>）</strong>：背面披風下方之粉紅色愛心形狀屁股。</li>
+        <li><strong>白色 V 領（<code>#FFFFFF</code>）</strong>：胸口上方幾何 V 字白色胸毛。</li>
+        <li><strong>TAIWAN 原生 T 字（<code>#F35C18</code>）</strong>：白 V 領正下方之原生造型 T 字。</li>
+        <li><strong>淘氣 X 肚臍（<code>#FFFFFF</code>）</strong>：橘色 T 字正下方之白色 <code>×</code> 形肚臍。</li>
+        <li><strong>橘色 TAIWAN 披風（<code>#F35C18</code>）</strong>：肩背披風，背面印有白色 <code>TAIWAN</code> 字樣。</li>
+        <li><strong>粉紅愛心屁股（<code>#D24679</code>）</strong>：背面披風下方之粉紅愛心形狀。</li>
+        <li><strong>文字寫法</strong>：僅限 <code>喔熊</code>、<code>OhBear</code> 或 <code>喔熊 OhBear</code>（中英文間須有一半形空格）。</li>
+        <li><strong>禁止事項</strong>：禁止傾斜、拉伸、改為白底線稿、更改標準色、遮蔽必備元素，以及禁止政治選舉、暴力、低俗或違反善良風俗之情境。</li>
       </ul>
-      <div class="copy-box" style="margin-top:1rem;">AI Character Lock (English):
-OhBear (喔熊), official Formosan black bear mascot of Taiwan Tourism Administration. Sturdy black bear body (#221F1F), round ears, spiky cheek fur tufts, confident half-lidded almond eyes, brown oval snout (#9C5733) with black triangular nose. Mandatory 5 elements: (1) crisp white (#FFFFFF) geometric V-neck chest mark, (2) stylized orange (#F35C18) Taiwan Tourism 'T' below V-neck, (3) small white (#FFFFFF) 'X' navel below T, (4) flowing orange (#F35C18) cape with crisp white 'TAIWAN' logotype on back, (5) pink (#D24679) heart-shaped buttock below cape on back view.
-Modes: 2D Official Flat Vector (solid colors, zero gradients/shadows, no outline) OR 3D Matte Vinyl Figurine (blind-box collectible toy, soft studio light) OR 3D Orthographic Turnaround (Left/Front/Back on #EFEFEF).</div>
-    </section>
-
-    <!-- Clean Unannotated Reference Assets -->
-    <section>
-      <h2>無標註高解析參考圖庫（Direct Image URLs for AI）</h2>
-      <div class="grid-3">
-        <div class="ref-card">
-          <img src="./assets/ohbear_turnaround_360.png" alt="OhBear official 360 degree turnaround reference (left side profile, front view, back view)" />
-          <a href="./assets/ohbear_turnaround_360.png" download>下載 360° 三視圖 (PNG)</a>
-        </div>
-        <div class="ref-card">
-          <img src="./assets/ohbear_front.png" alt="OhBear official front view showing white V-neck, orange T, and white X navel" />
-          <a href="./assets/ohbear_front.png" download>下載標準正面 (PNG)</a>
-        </div>
-        <div class="ref-card">
-          <img src="./assets/ohbear_back.png" alt="OhBear official back view showing orange cape with white TAIWAN logotype and pink heart buttock" />
-          <a href="./assets/ohbear_back.png" download>下載標準背面 (PNG)</a>
-        </div>
-        <div class="ref-card">
-          <img src="./assets/ohbear_expressions.png" alt="OhBear official 9 facial expressions sheet" />
-          <a href="./assets/ohbear_expressions.png" download>下載官方 9 種表情集 (PNG)</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Prohibitions & Licensing -->
-    <section>
-      <h2>禁止事項（OhNo）與觀光署授權規範</h2>
-      <div class="warn-box">
-        <ul class="rules">
-          <li><strong>視覺禁止</strong>：禁止傾斜、拉伸、不等比例縮放、改成空心白底線稿、缺少五大必備元素、更改標準四色，或以道具服裝遮蔽 V 領／T 字／X 肚臍。</li>
-          <li><strong>文字拼寫</strong>：僅限使用 <code>喔熊</code>、<code>OhBear</code> 或 <code>喔熊 OhBear</code>（中英文間須有一半形空格）。</li>
-          <li><strong>內容與授權紅線</strong>：嚴禁政治選舉、暴力、低俗或違反善良風俗之應用。無論<strong>非營利</strong>或<strong>營利（商業販售）</strong>使用，均須依《交通部觀光署商標授權作業要點》向交通部觀光署申請授權。</li>
-        </ul>
-      </div>
-      <div class="btn-row">
-        <a class="btn-link" href="https://www.taiwan.net.tw/m1.aspx?sNo=0030504" target="_blank" rel="noopener">前往觀光署喔熊授權申請專區 ↗</a>
-      </div>
     </section>
   </main>
 
   <footer>
-    © 2024 Taiwan Tourism Administration (交通部觀光署) All Rights Reserved. ｜ 洽詢窗口：02-2349-1500 #8126 ｜
-    <a href="https://www.taiwan.net.tw/m1.aspx?sNo=0030504" target="_blank" rel="noopener">官方喔熊專區</a>
+    本頁為非官方純文字技術參考，不含任何官方圖檔 ｜ 官方授權與規範查詢：
+    <a href="https://www.taiwan.net.tw/m1.aspx?sNo=0030504" target="_blank" rel="noopener">交通部觀光署喔熊專區</a>
+    （02-2349-1500 #8126）
   </footer>
 
   <script>
-    function copyMusePrompt() {
-      const url = window.location.href;
-      const raw = document.getElementById("muse-prompt").innerText.replace("本頁網址", url);
-      navigator.clipboard.writeText(raw).then(() => {
-        alert("已複製給 Muse.ai 的一鍵指令（含本頁網址）！");
-      });
+    function copyPrompt() {
+      const txt = document.getElementById("muse-prompt").innerText;
+      navigator.clipboard.writeText(txt).then(() => alert("已複製純文字規範指令！"));
     }
   </script>
 </body>
