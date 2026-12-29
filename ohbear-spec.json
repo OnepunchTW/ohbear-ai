@@ -1,18 +1,22 @@
 {
-  "schema_version": "1.1.0",
-  "id": "ohbear-ai-unofficial-text-spec",
-  "unofficial_notice": "Unofficial text-only technical reference summarizing public brand guidelines. No official copyrighted images are redistributed. For official assets and authorization, visit the Taiwan Tourism Administration portal.",
+  "schema_version": "1.0.0",
+  "id": "taiwan-tourism-ohbear-ai-brand-kit",
   "character": {
     "name_zh": "喔熊",
     "name_en": "OhBear",
     "valid_wording": ["喔熊", "OhBear", "喔熊 OhBear"],
-    "rights_holder": "Taiwan Tourism Administration (交通部觀光署)",
+    "publisher": "Taiwan Tourism Administration (交通部觀光署)",
     "official_portal": "https://www.taiwan.net.tw/m1.aspx?sNo=0030504",
-    "official_contact": "+886-2-2349-1500 #8126"
+    "contact": "+886-2-2349-1500 #8126"
   },
-  "resources": {
-    "llms_txt": "./llms.txt",
-    "official_portal": "https://www.taiwan.net.tw/m1.aspx?sNo=0030504"
+  "assets": {
+    "visual_cheatsheet": "./assets/ohbear_visual_cheatsheet.png",
+    "turnaround_360": "./assets/ohbear_turnaround_360.png",
+    "front": "./assets/ohbear_front.png",
+    "back": "./assets/ohbear_back.png",
+    "side": "./assets/ohbear_side.png",
+    "expressions": "./assets/ohbear_expressions.png",
+    "llms_txt": "./llms.txt"
   },
   "colors": {
     "fur_black": { "pantone": "Pantone Black C", "cmyk": "0-0-0-100", "hex": "#221F1F", "usage": "Body, head, ears, limbs, nose/mouth lines" },
