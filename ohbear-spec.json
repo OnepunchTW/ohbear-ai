@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "id": "taiwan-tourism-ohbear-ai-brand-kit",
+  "character": {
+    "name_zh": "喔熊",
+    "name_en": "OhBear",
+    "valid_wording": ["喔熊", "OhBear", "喔熊 OhBear"],
+    "publisher": "Taiwan Tourism Administration (交通部觀光署)",
+    "official_portal": "https://www.taiwan.net.tw/m1.aspx?sNo=0030504",
+    "contact": "+886-2-2349-1500 #8126"
+  },
+  "assets": {
+    "visual_cheatsheet": "./assets/ohbear_visual_cheatsheet.png",
+    "turnaround_360": "./assets/ohbear_turnaround_360.png",
+    "front": "./assets/ohbear_front.png",
+    "back": "./assets/ohbear_back.png",
+    "side": "./assets/ohbear_side.png",
+    "expressions": "./assets/ohbear_expressions.png",
+    "llms_txt": "./llms.txt"
+  },
+  "colors": {
+    "fur_black": { "pantone": "Pantone Black C", "cmyk": "0-0-0-100", "hex": "#221F1F", "usage": "Body, head, ears, limbs, nose/mouth lines" },
+    "snout_brown": { "pantone": "Pantone 7516 C", "cmyk": "26-60-80-20", "hex": "#9C5733", "usage": "Oval snout/muzzle" },
+    "cape_and_t_orange": { "pantone": "Pantone 158 C", "cmyk": "0-70-100-0", "hex": "#F35C18", "usage": "Cape and stylized chest T" },
+    "heart_pink": { "pantone": "Pantone 212 C", "cmyk": "15-75-35-0", "hex": "#D24679", "usage": "Heart-shaped buttock on back view" },
+    "accent_white": { "pantone": "White", "cmyk": "0-0-0-0", "hex": "#FFFFFF", "usage": "V-neck, X navel, eye sclera, TAIWAN text on cape" }
+  },
+  "mandatory_elements": [
+    "Crisp pure white (#FFFFFF) geometric V-shaped chest mark below the snout",
+    "Stylized orange (#F35C18) Taiwan Tourism native 'T' centered below the white V-neck",
+    "Small crisp white (#FFFFFF) 'X' shaped navel centered below the orange T",
+    "Flowing orange (#F35C18) cape over shoulders/back with white stylized 'TAIWAN' logotype on the back",
+    "Pink (#D24679) heart-shaped buttock mark below the orange cape on back view"
+  ],
+  "prohibitions": {
+    "visual": [
+      "No shearing or skewing",
+      "No disproportionate stretching or squashing",
+      "No hollow white-body outlined bear",
+      "No missing mandatory elements",
+      "No recoloring of the 4 official colors",
+      "No props or clothing covering the white V-neck, orange T, or white X navel"
+    ],
+    "semantic": [
+      "No political campaigns, parties, or elections",
+      "No violence, gore, or hate speech",
+      "No sexual, vulgar, or illegal content",
+      "No content violating public order or good morals"
+    ]
+  }
+}
